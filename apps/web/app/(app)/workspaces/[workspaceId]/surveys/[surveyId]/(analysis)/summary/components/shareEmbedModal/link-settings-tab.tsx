@@ -10,6 +10,7 @@ import { TSurvey, TSurveyMetadata } from "@formbricks/types/surveys/types";
 import { useSurvey } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/context/survey-context";
 import { createI18nString, extractLanguageCodes, getEnabledLanguages } from "@/lib/i18n/utils";
 import { updateSurveyAction } from "@/modules/survey/editor/actions";
+import { getFormattedErrorMessage } from "@/lib/utils/helper";
 import { Button } from "@/modules/ui/components/button";
 import { FileInput } from "@/modules/ui/components/file-input";
 import {
@@ -136,7 +137,8 @@ export const LinkSettingsTab = ({ isReadOnly, locale, isStorageConfigured }: Lin
       toast.success(t("workspace.surveys.edit.settings_saved_successfully"));
       reset(data);
     } else {
-      toast.error(t("common.something_went_wrong_please_try_again"));
+      const errorMessage = getFormattedErrorMessage(result);
+      toast.error(errorMessage ?? t("common.something_went_wrong_please_try_again"));
     }
 
     setIsSaving(false);

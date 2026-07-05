@@ -99,6 +99,7 @@ export const ResponsePage = ({
 
       if (getResponsesActionResponse?.serverError) {
         toast.error(getFormattedErrorMessage(getResponsesActionResponse) ?? t("common.something_went_wrong"));
+        return;
       }
 
       const freshResponses = getResponsesActionResponse?.data ?? [];

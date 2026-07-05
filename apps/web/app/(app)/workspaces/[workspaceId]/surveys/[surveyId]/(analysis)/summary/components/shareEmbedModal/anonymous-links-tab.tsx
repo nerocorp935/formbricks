@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { TSurvey } from "@formbricks/types/surveys/types";
 import { TUserLocale } from "@formbricks/types/user";
+import { getFormattedErrorMessage } from "@/lib/utils/helper";
 import { updateSingleUseLinksAction } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/actions";
 import { DisableLinkModal } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/disable-link-modal";
 import { DocumentationLinks } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/shareEmbedModal/documentation-links";
@@ -75,7 +76,8 @@ export const AnonymousLinksTab = ({
         return;
       }
 
-      toast.error(t("common.something_went_wrong_please_try_again"));
+      const errorMessage = getFormattedErrorMessage(updatedSurveyResponse);
+      toast.error(errorMessage ?? t("common.something_went_wrong_please_try_again"));
       resetState();
     } catch {
       toast.error(t("common.something_went_wrong_please_try_again"));

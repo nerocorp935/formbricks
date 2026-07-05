@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { updateSurveyAction } from "@/modules/survey/editor/actions";
 import { Alert, AlertDescription } from "@/modules/ui/components/alert";
 import { Button } from "@/modules/ui/components/button";
+import { getFormattedErrorMessage } from "@/lib/utils/helper";
 import {
   FormControl,
   FormDescription,
@@ -70,7 +71,8 @@ export const CustomHtmlTab = ({ workspaceCustomScripts, isReadOnly }: CustomHtml
       toast.success(t("workspace.surveys.share.custom_html.saved_successfully"));
       reset(data);
     } else {
-      toast.error(t("common.something_went_wrong_please_try_again"));
+      const errorMessage = getFormattedErrorMessage(result);
+      toast.error(errorMessage ?? t("common.something_went_wrong_please_try_again"));
     }
 
     setIsSaving(false);
